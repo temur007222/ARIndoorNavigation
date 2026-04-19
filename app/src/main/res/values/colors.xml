@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- ── App Background Levels (Dark) ────────────────────────── -->
+    <color name="bg_base">#0F1117</color>          <!-- deepest background -->
+    <color name="bg_surface">#161B22</color>        <!-- cards, panels -->
+    <color name="bg_surface_2">#1C2333</color>      <!-- elevated cards -->
+    <color name="bg_surface_3">#21293A</color>      <!-- top surfaces -->
+
+    <!-- ── App Text Colors ─────────────────────────────────────── -->
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="text_tertiary">#73FFFFFF</color>
+    <color name="text_hint">#4DFFFFFF</color>
+
+    <!-- ── Brand Accent (teal, matches AR mode) ───────────────── -->
+    <color name="accent_primary">#FF1DE9B6</color>    <!-- teal/cyan -->
+    <color name="accent_primary_dim">#FF00BFA5</color>
+    <color name="accent_primary_surface">#1A1DE9B6</color>  <!-- 10% alpha teal bg -->
+    <color name="accent_primary_container">#263A37</color>  <!-- teal tinted surface -->
+
+    <!-- ── Divider / Border ────────────────────────────────────── -->
+    <color name="divider">#2AFFFFFF</color>           <!-- 16% white -->
+    <color name="border">#33FFFFFF</color>             <!-- 20% white -->
+
+    <!-- ── Status Colors ──────────────────────────────────────── -->
+    <color name="status_success">#FF00E676</color>
+    <color name="status_warning">#FFFFAB40</color>
+    <color name="status_error">#FFFF5252</color>
+
+    <!-- ── AR Mode Colors (unchanged) ─────────────────────────── -->
+    <color name="ar_hud_background">#CC1B1B1F</color>
+    <color name="ar_hud_background_light">#B31B1B1F</color>
+    <color name="ar_accent">#FF00BFA5</color>
+    <color name="ar_accent_light">#FF1DE9B6</color>
+    <color name="ar_waypoint">#FF00E676</color>
+    <color name="ar_destination">#FFFF5252</color>
+    <color name="ar_warning">#FFFFAB40</color>
+    <color name="ar_direction_arrow">#FF00BFA5</color>
+    <color name="ar_text_primary">#FFFFFFFF</color>
+    <color name="ar_text_secondary">#B3FFFFFF</color>
+    <color name="ar_badge_bg">#FF6200EE</color>
+    <color name="ar_tracking_good">#FF00E676</color>
+    <color name="ar_tracking_poor">#FFFFAB40</color>
+    <color name="ar_tracking_lost">#FFFF5252</color>
+    <color name="ar_distance_text">#FFFFEE58</color>
+
+    <!-- ── Floor Badge Colors ──────────────────────────────────── -->
+    <color name="floor_badge_bg">#FF00BFA5</color>
+    <color name="floor_badge_text">#FF000000</color>
+</resources>

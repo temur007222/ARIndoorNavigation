@@ -1,0 +1,1579 @@
+{
+  "building_name": "RTU FCSITE — Kipsala (Zunda krastmala 10)",
+  "building_code": "RTU-FCSITE",
+  "campus": "Ķīpsala, Riga Technical University",
+  "address": "Zunda krastmala 10, Rīga, LV-1048",
+  "coordinates": {
+    "lat": 56.95233,
+    "lon": 24.07913
+  },
+  "note": "Faculty of Computer Science, Information Technology and Energy. Opened 3 September 2021. Connected via skybridge to Domus Auditorialis (Zunda krastmala 8). Node coordinates reconstructed from publicly available press releases, the official RTU campus map, and Google Maps satellite measurements — RTU does not publish official floor plans. See docs/research/ for sourcing. Origin (0,0,0) is approximately at the south-west corner of the FCSITE block; +X = east, +Z = north (toward the Zunda canal), +Y = up. Floor height = 4.0 m.",
+  "floors": 4,
+  "nodes": [
+    {
+      "id": "MainEntranceS",
+      "name": "Main Entrance (South Plaza)",
+      "type": "ENTRANCE",
+      "floor": 0,
+      "position": {
+        "x": 42.0,
+        "y": 0.0,
+        "z": 2.0
+      },
+      "connected_nodes": [
+        "Foaje0"
+      ]
+    },
+    {
+      "id": "Foaje0",
+      "name": "Main Lobby (Vestibils)",
+      "type": "HALLWAY",
+      "floor": 0,
+      "position": {
+        "x": 42.0,
+        "y": 0.0,
+        "z": 8.0
+      },
+      "connected_nodes": [
+        "MainEntranceS",
+        "Recepcija",
+        "Garderobe0",
+        "Kor0Mid"
+      ]
+    },
+    {
+      "id": "Recepcija",
+      "name": "Reception / Information (Informācija)",
+      "type": "FACILITY",
+      "floor": 0,
+      "position": {
+        "x": 45.0,
+        "y": 0.0,
+        "z": 9.0
+      },
+      "connected_nodes": [
+        "Foaje0"
+      ]
+    },
+    {
+      "id": "Garderobe0",
+      "name": "Cloakroom (Garderobe)",
+      "type": "FACILITY",
+      "floor": 0,
+      "position": {
+        "x": 38.0,
+        "y": 0.0,
+        "z": 10.0
+      },
+      "connected_nodes": [
+        "Foaje0"
+      ]
+    },
+    {
+      "id": "Kor0W",
+      "name": "Ground Floor Corridor — West",
+      "type": "HALLWAY",
+      "floor": 0,
+      "position": {
+        "x": 18.0,
+        "y": 0.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor0Mid",
+        "StairsW0",
+        "WC0",
+        "Klase011",
+        "BridgeToLib"
+      ]
+    },
+    {
+      "id": "Kor0Mid",
+      "name": "Ground Floor Corridor — Centre",
+      "type": "HALLWAY",
+      "floor": 0,
+      "position": {
+        "x": 42.0,
+        "y": 0.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Foaje0",
+        "Kor0W",
+        "Kor0E",
+        "ElevatorCore0",
+        "RestZone0",
+        "Kor0Mid_Kor0W_mid1",
+        "Kor0Mid_Kor0E_mid1"
+      ]
+    },
+    {
+      "id": "Kor0E",
+      "name": "Ground Floor Corridor — East",
+      "type": "HALLWAY",
+      "floor": 0,
+      "position": {
+        "x": 70.0,
+        "y": 0.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor0Mid",
+        "StairsE0",
+        "Klase012",
+        "BridgeToDomus"
+      ]
+    },
+    {
+      "id": "WC0",
+      "name": "Ground Floor Restroom (Tualetes)",
+      "type": "RESTROOM",
+      "floor": 0,
+      "position": {
+        "x": 22.0,
+        "y": 0.0,
+        "z": 6.0
+      },
+      "connected_nodes": [
+        "Kor0W"
+      ]
+    },
+    {
+      "id": "Klase011",
+      "name": "Classroom 011 (Auditorija 011)",
+      "type": "ROOM",
+      "floor": 0,
+      "position": {
+        "x": 20.0,
+        "y": 0.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "Kor0W"
+      ]
+    },
+    {
+      "id": "Klase012",
+      "name": "Computer Lab 012 (Datorklase 012)",
+      "type": "ROOM",
+      "floor": 0,
+      "position": {
+        "x": 62.0,
+        "y": 0.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "Kor0E"
+      ]
+    },
+    {
+      "id": "RestZone0",
+      "name": "Ground Floor Rest Area (Atpūtas zona)",
+      "type": "FACILITY",
+      "floor": 0,
+      "position": {
+        "x": 50.0,
+        "y": 0.0,
+        "z": 18.0
+      },
+      "connected_nodes": [
+        "Kor0Mid"
+      ]
+    },
+    {
+      "id": "StairsW0",
+      "name": "West Staircase — Ground (Kāpnes rietumi)",
+      "type": "STAIRS",
+      "floor": 0,
+      "position": {
+        "x": 8.0,
+        "y": 0.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor0W",
+        "StairsW1"
+      ]
+    },
+    {
+      "id": "StairsE0",
+      "name": "East Staircase — Ground (Kāpnes austrumi)",
+      "type": "STAIRS",
+      "floor": 0,
+      "position": {
+        "x": 78.0,
+        "y": 0.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor0E",
+        "StairsE1"
+      ]
+    },
+    {
+      "id": "ElevatorCore0",
+      "name": "Elevator — Ground (Lifts)",
+      "type": "ELEVATOR",
+      "floor": 0,
+      "position": {
+        "x": 42.0,
+        "y": 0.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor0Mid",
+        "ElevatorCore1",
+        "ElevatorCore2",
+        "ElevatorCore3"
+      ]
+    },
+    {
+      "id": "BridgeToLib",
+      "name": "Skybridge to Scientific Library",
+      "type": "HALLWAY",
+      "floor": 0,
+      "position": {
+        "x": 5.0,
+        "y": 0.0,
+        "z": 15.0
+      },
+      "connected_nodes": [
+        "Kor0W"
+      ]
+    },
+    {
+      "id": "BridgeToDomus",
+      "name": "Passage to Domus Auditorialis",
+      "type": "HALLWAY",
+      "floor": 0,
+      "position": {
+        "x": 82.0,
+        "y": 0.0,
+        "z": 15.0
+      },
+      "connected_nodes": [
+        "Kor0E",
+        "DomusFoyer0",
+        "BridgeToDomus_DomusFoyer0_mid1"
+      ]
+    },
+    {
+      "id": "DomusFoyer0",
+      "name": "Domus Entrance Foyer",
+      "type": "HALLWAY",
+      "floor": 0,
+      "position": {
+        "x": 100.0,
+        "y": 0.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "BridgeToDomus",
+        "DomusLielaAula",
+        "DomusStairs0"
+      ]
+    },
+    {
+      "id": "DomusLielaAula",
+      "name": "Lielā aula (Great Auditorium, 560 seats)",
+      "type": "ROOM",
+      "floor": 0,
+      "position": {
+        "x": 115.0,
+        "y": 0.0,
+        "z": 28.0
+      },
+      "connected_nodes": [
+        "DomusFoyer0"
+      ]
+    },
+    {
+      "id": "DomusStairs0",
+      "name": "Domus Staircase — Ground",
+      "type": "STAIRS",
+      "floor": 0,
+      "position": {
+        "x": 100.0,
+        "y": 0.0,
+        "z": 16.0
+      },
+      "connected_nodes": [
+        "DomusFoyer0",
+        "DomusStairs1"
+      ]
+    },
+    {
+      "id": "Kor1W",
+      "name": "Floor 1 Corridor — West",
+      "type": "HALLWAY",
+      "floor": 1,
+      "position": {
+        "x": 18.0,
+        "y": 4.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor1Mid",
+        "StairsW1",
+        "Klase101",
+        "Lab105",
+        "WC1"
+      ]
+    },
+    {
+      "id": "Kor1Mid",
+      "name": "Floor 1 Corridor — Centre",
+      "type": "HALLWAY",
+      "floor": 1,
+      "position": {
+        "x": 42.0,
+        "y": 4.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor1W",
+        "Kor1E",
+        "ElevatorCore1",
+        "RestZone1",
+        "Klase102",
+        "Lab106",
+        "Kor1Mid_Kor1W_mid1",
+        "Kor1Mid_Kor1E_mid1"
+      ]
+    },
+    {
+      "id": "Kor1E",
+      "name": "Floor 1 Corridor — East",
+      "type": "HALLWAY",
+      "floor": 1,
+      "position": {
+        "x": 70.0,
+        "y": 4.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor1Mid",
+        "StairsE1",
+        "Klase103",
+        "Klase104"
+      ]
+    },
+    {
+      "id": "StairsW1",
+      "name": "West Staircase — Floor 1",
+      "type": "STAIRS",
+      "floor": 1,
+      "position": {
+        "x": 8.0,
+        "y": 4.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "StairsW0",
+        "Kor1W",
+        "StairsW2"
+      ]
+    },
+    {
+      "id": "StairsE1",
+      "name": "East Staircase — Floor 1",
+      "type": "STAIRS",
+      "floor": 1,
+      "position": {
+        "x": 78.0,
+        "y": 4.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "StairsE0",
+        "Kor1E",
+        "StairsE2"
+      ]
+    },
+    {
+      "id": "ElevatorCore1",
+      "name": "Elevator — Floor 1",
+      "type": "ELEVATOR",
+      "floor": 1,
+      "position": {
+        "x": 42.0,
+        "y": 4.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "ElevatorCore0",
+        "Kor1Mid",
+        "ElevatorCore2"
+      ]
+    },
+    {
+      "id": "Klase101",
+      "name": "Computer Lab 101 (Datorklase)",
+      "type": "ROOM",
+      "floor": 1,
+      "position": {
+        "x": 15.0,
+        "y": 4.0,
+        "z": 10.0
+      },
+      "connected_nodes": [
+        "Kor1W"
+      ]
+    },
+    {
+      "id": "Klase102",
+      "name": "Computer Lab 102 (Datorklase)",
+      "type": "ROOM",
+      "floor": 1,
+      "position": {
+        "x": 30.0,
+        "y": 4.0,
+        "z": 10.0
+      },
+      "connected_nodes": [
+        "Kor1Mid"
+      ]
+    },
+    {
+      "id": "Klase103",
+      "name": "Computer Lab 103 (Datorklase)",
+      "type": "ROOM",
+      "floor": 1,
+      "position": {
+        "x": 55.0,
+        "y": 4.0,
+        "z": 10.0
+      },
+      "connected_nodes": [
+        "Kor1E"
+      ]
+    },
+    {
+      "id": "Klase104",
+      "name": "Classroom 104 (Auditorija)",
+      "type": "ROOM",
+      "floor": 1,
+      "position": {
+        "x": 70.0,
+        "y": 4.0,
+        "z": 10.0
+      },
+      "connected_nodes": [
+        "Kor1E"
+      ]
+    },
+    {
+      "id": "Lab105",
+      "name": "Lab 105",
+      "type": "ROOM",
+      "floor": 1,
+      "position": {
+        "x": 15.0,
+        "y": 4.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "Kor1W"
+      ]
+    },
+    {
+      "id": "Lab106",
+      "name": "Lab 106",
+      "type": "ROOM",
+      "floor": 1,
+      "position": {
+        "x": 35.0,
+        "y": 4.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "Kor1Mid"
+      ]
+    },
+    {
+      "id": "WC1",
+      "name": "Floor 1 Restroom",
+      "type": "RESTROOM",
+      "floor": 1,
+      "position": {
+        "x": 22.0,
+        "y": 4.0,
+        "z": 6.0
+      },
+      "connected_nodes": [
+        "Kor1W"
+      ]
+    },
+    {
+      "id": "RestZone1",
+      "name": "Floor 1 Rest Area",
+      "type": "FACILITY",
+      "floor": 1,
+      "position": {
+        "x": 50.0,
+        "y": 4.0,
+        "z": 18.0
+      },
+      "connected_nodes": [
+        "Kor1Mid"
+      ]
+    },
+    {
+      "id": "DomusStairs1",
+      "name": "Domus Staircase — Floor 1",
+      "type": "STAIRS",
+      "floor": 1,
+      "position": {
+        "x": 100.0,
+        "y": 4.0,
+        "z": 16.0
+      },
+      "connected_nodes": [
+        "DomusStairs0",
+        "DomusFoaje1"
+      ]
+    },
+    {
+      "id": "DomusFoaje1",
+      "name": "Coffee-Break Foyer (Kafijas pauzes foajē)",
+      "type": "HALLWAY",
+      "floor": 1,
+      "position": {
+        "x": 105.0,
+        "y": 4.0,
+        "z": 18.0
+      },
+      "connected_nodes": [
+        "DomusStairs1",
+        "DomusMaza1",
+        "DomusMaza2",
+        "DomusMaza3",
+        "DomusGarderobe1"
+      ]
+    },
+    {
+      "id": "DomusGarderobe1",
+      "name": "Domus Floor 1 Cloakroom",
+      "type": "FACILITY",
+      "floor": 1,
+      "position": {
+        "x": 102.0,
+        "y": 4.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "DomusFoaje1"
+      ]
+    },
+    {
+      "id": "DomusMaza1",
+      "name": "Mazā aula 1 (Small Hall 1, 100 seats)",
+      "type": "ROOM",
+      "floor": 1,
+      "position": {
+        "x": 112.0,
+        "y": 4.0,
+        "z": 24.0
+      },
+      "connected_nodes": [
+        "DomusFoaje1"
+      ]
+    },
+    {
+      "id": "DomusMaza2",
+      "name": "Mazā aula 2 (Small Hall 2, 100 seats)",
+      "type": "ROOM",
+      "floor": 1,
+      "position": {
+        "x": 122.0,
+        "y": 4.0,
+        "z": 24.0
+      },
+      "connected_nodes": [
+        "DomusFoaje1"
+      ]
+    },
+    {
+      "id": "DomusMaza3",
+      "name": "Mazā aula 3 (Small Hall 3, 100 seats)",
+      "type": "ROOM",
+      "floor": 1,
+      "position": {
+        "x": 132.0,
+        "y": 4.0,
+        "z": 24.0
+      },
+      "connected_nodes": [
+        "DomusFoaje1"
+      ]
+    },
+    {
+      "id": "Kor2W",
+      "name": "Floor 2 Corridor — West",
+      "type": "HALLWAY",
+      "floor": 2,
+      "position": {
+        "x": 18.0,
+        "y": 8.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor2Mid",
+        "StairsW2",
+        "IACS",
+        "Klase201",
+        "WC2"
+      ]
+    },
+    {
+      "id": "Kor2Mid",
+      "name": "Floor 2 Corridor — Centre",
+      "type": "HALLWAY",
+      "floor": 2,
+      "position": {
+        "x": 42.0,
+        "y": 8.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor2W",
+        "Kor2E",
+        "ElevatorCore2",
+        "Dekanats",
+        "FakAdmin",
+        "Kor2Mid_Kor2W_mid1",
+        "Kor2Mid_Kor2E_mid1"
+      ]
+    },
+    {
+      "id": "Kor2E",
+      "name": "Floor 2 Corridor — East",
+      "type": "HALLWAY",
+      "floor": 2,
+      "position": {
+        "x": 70.0,
+        "y": 8.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor2Mid",
+        "StairsE2",
+        "Klase202",
+        "MeetingR2"
+      ]
+    },
+    {
+      "id": "StairsW2",
+      "name": "West Staircase — Floor 2",
+      "type": "STAIRS",
+      "floor": 2,
+      "position": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "StairsW1",
+        "Kor2W",
+        "StairsW3"
+      ]
+    },
+    {
+      "id": "StairsE2",
+      "name": "East Staircase — Floor 2",
+      "type": "STAIRS",
+      "floor": 2,
+      "position": {
+        "x": 78.0,
+        "y": 8.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "StairsE1",
+        "Kor2E",
+        "StairsE3"
+      ]
+    },
+    {
+      "id": "ElevatorCore2",
+      "name": "Elevator — Floor 2",
+      "type": "ELEVATOR",
+      "floor": 2,
+      "position": {
+        "x": 42.0,
+        "y": 8.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "ElevatorCore1",
+        "Kor2Mid",
+        "ElevatorCore3"
+      ]
+    },
+    {
+      "id": "Dekanats",
+      "name": "Dean's Office (Dekanāts)",
+      "type": "ROOM",
+      "floor": 2,
+      "position": {
+        "x": 40.0,
+        "y": 8.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "Kor2Mid"
+      ]
+    },
+    {
+      "id": "FakAdmin",
+      "name": "Faculty Administration",
+      "type": "ROOM",
+      "floor": 2,
+      "position": {
+        "x": 50.0,
+        "y": 8.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "Kor2Mid"
+      ]
+    },
+    {
+      "id": "IACS",
+      "name": "Institute of Applied Computer Systems (IACS)",
+      "type": "ROOM",
+      "floor": 2,
+      "position": {
+        "x": 15.0,
+        "y": 8.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "Kor2W"
+      ]
+    },
+    {
+      "id": "Klase201",
+      "name": "Classroom 201 (Auditorija)",
+      "type": "ROOM",
+      "floor": 2,
+      "position": {
+        "x": 25.0,
+        "y": 8.0,
+        "z": 10.0
+      },
+      "connected_nodes": [
+        "Kor2W"
+      ]
+    },
+    {
+      "id": "Klase202",
+      "name": "Computer Lab 202 (Datorklase)",
+      "type": "ROOM",
+      "floor": 2,
+      "position": {
+        "x": 55.0,
+        "y": 8.0,
+        "z": 10.0
+      },
+      "connected_nodes": [
+        "Kor2E"
+      ]
+    },
+    {
+      "id": "MeetingR2",
+      "name": "Meeting Room (Sēžu zāle)",
+      "type": "ROOM",
+      "floor": 2,
+      "position": {
+        "x": 70.0,
+        "y": 8.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "Kor2E"
+      ]
+    },
+    {
+      "id": "WC2",
+      "name": "Floor 2 Restroom",
+      "type": "RESTROOM",
+      "floor": 2,
+      "position": {
+        "x": 22.0,
+        "y": 8.0,
+        "z": 6.0
+      },
+      "connected_nodes": [
+        "Kor2W"
+      ]
+    },
+    {
+      "id": "Kor3W",
+      "name": "Floor 3 Corridor — West",
+      "type": "HALLWAY",
+      "floor": 3,
+      "position": {
+        "x": 18.0,
+        "y": 12.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor3Mid",
+        "StairsW3",
+        "VDI",
+        "Klase301",
+        "WC3"
+      ]
+    },
+    {
+      "id": "Kor3Mid",
+      "name": "Floor 3 Corridor — Centre",
+      "type": "HALLWAY",
+      "floor": 3,
+      "position": {
+        "x": 42.0,
+        "y": 12.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor3W",
+        "Kor3E",
+        "ElevatorCore3",
+        "PetnieciibasCentrs",
+        "Kor3Mid_Kor3W_mid1",
+        "Kor3Mid_Kor3E_mid1"
+      ]
+    },
+    {
+      "id": "Kor3E",
+      "name": "Floor 3 Corridor — East",
+      "type": "HALLWAY",
+      "floor": 3,
+      "position": {
+        "x": 70.0,
+        "y": 12.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor3Mid",
+        "StairsE3",
+        "HPCLab"
+      ]
+    },
+    {
+      "id": "StairsW3",
+      "name": "West Staircase — Floor 3",
+      "type": "STAIRS",
+      "floor": 3,
+      "position": {
+        "x": 8.0,
+        "y": 12.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "StairsW2",
+        "Kor3W"
+      ]
+    },
+    {
+      "id": "StairsE3",
+      "name": "East Staircase — Floor 3",
+      "type": "STAIRS",
+      "floor": 3,
+      "position": {
+        "x": 78.0,
+        "y": 12.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "StairsE2",
+        "Kor3E"
+      ]
+    },
+    {
+      "id": "ElevatorCore3",
+      "name": "Elevator — Floor 3",
+      "type": "ELEVATOR",
+      "floor": 3,
+      "position": {
+        "x": 42.0,
+        "y": 12.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "ElevatorCore2",
+        "Kor3Mid"
+      ]
+    },
+    {
+      "id": "VDI",
+      "name": "Institute of Smart Computer Technologies (VDI)",
+      "type": "ROOM",
+      "floor": 3,
+      "position": {
+        "x": 15.0,
+        "y": 12.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "Kor3W"
+      ]
+    },
+    {
+      "id": "PetnieciibasCentrs",
+      "name": "Research Centre (Pētniecības centrs)",
+      "type": "ROOM",
+      "floor": 3,
+      "position": {
+        "x": 50.0,
+        "y": 12.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "Kor3Mid"
+      ]
+    },
+    {
+      "id": "HPCLab",
+      "name": "HPC Laboratory (Augstas veiktspējas datošana)",
+      "type": "ROOM",
+      "floor": 3,
+      "position": {
+        "x": 70.0,
+        "y": 12.0,
+        "z": 22.0
+      },
+      "connected_nodes": [
+        "Kor3E"
+      ]
+    },
+    {
+      "id": "Klase301",
+      "name": "Computer Lab 301 (Datorklase)",
+      "type": "ROOM",
+      "floor": 3,
+      "position": {
+        "x": 25.0,
+        "y": 12.0,
+        "z": 10.0
+      },
+      "connected_nodes": [
+        "Kor3W"
+      ]
+    },
+    {
+      "id": "WC3",
+      "name": "Floor 3 Restroom",
+      "type": "RESTROOM",
+      "floor": 3,
+      "position": {
+        "x": 22.0,
+        "y": 12.0,
+        "z": 6.0
+      },
+      "connected_nodes": [
+        "Kor3W"
+      ]
+    },
+    {
+      "id": "Kor0Mid_Kor0W_mid1",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 0,
+      "position": {
+        "x": 30.0,
+        "y": 0.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor0Mid"
+      ]
+    },
+    {
+      "id": "Kor0Mid_Kor0E_mid1",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 0,
+      "position": {
+        "x": 51.3,
+        "y": 0.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor0Mid"
+      ]
+    },
+    {
+      "id": "Kor0Mid_Kor0E_mid2",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 0,
+      "position": {
+        "x": 60.7,
+        "y": 0.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor0Mid_Kor0E_mid1"
+      ]
+    },
+    {
+      "id": "BridgeToDomus_DomusFoyer0_mid1",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 0,
+      "position": {
+        "x": 91.0,
+        "y": 0.0,
+        "z": 18.5
+      },
+      "connected_nodes": [
+        "BridgeToDomus"
+      ]
+    },
+    {
+      "id": "Kor1Mid_Kor1W_mid1",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 1,
+      "position": {
+        "x": 30.0,
+        "y": 4.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor1Mid"
+      ]
+    },
+    {
+      "id": "Kor1Mid_Kor1E_mid1",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 1,
+      "position": {
+        "x": 51.3,
+        "y": 4.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor1Mid"
+      ]
+    },
+    {
+      "id": "Kor1Mid_Kor1E_mid2",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 1,
+      "position": {
+        "x": 60.7,
+        "y": 4.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor1Mid_Kor1E_mid1"
+      ]
+    },
+    {
+      "id": "Kor2Mid_Kor2W_mid1",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 2,
+      "position": {
+        "x": 30.0,
+        "y": 8.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor2Mid"
+      ]
+    },
+    {
+      "id": "Kor2Mid_Kor2E_mid1",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 2,
+      "position": {
+        "x": 51.3,
+        "y": 8.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor2Mid"
+      ]
+    },
+    {
+      "id": "Kor2Mid_Kor2E_mid2",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 2,
+      "position": {
+        "x": 60.7,
+        "y": 8.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor2Mid_Kor2E_mid1"
+      ]
+    },
+    {
+      "id": "Kor3Mid_Kor3W_mid1",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 3,
+      "position": {
+        "x": 30.0,
+        "y": 12.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor3Mid"
+      ]
+    },
+    {
+      "id": "Kor3Mid_Kor3E_mid1",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 3,
+      "position": {
+        "x": 51.3,
+        "y": 12.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor3Mid"
+      ]
+    },
+    {
+      "id": "Kor3Mid_Kor3E_mid2",
+      "name": "Corridor waypoint",
+      "type": "HALLWAY",
+      "floor": 3,
+      "position": {
+        "x": 60.7,
+        "y": 12.0,
+        "z": 14.0
+      },
+      "connected_nodes": [
+        "Kor3Mid_Kor3E_mid1"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "MainEntranceS",
+      "to": "Foaje0",
+      "distance": 6.0
+    },
+    {
+      "from": "Foaje0",
+      "to": "Recepcija",
+      "distance": 3.2
+    },
+    {
+      "from": "Foaje0",
+      "to": "Garderobe0",
+      "distance": 4.5
+    },
+    {
+      "from": "Foaje0",
+      "to": "Kor0Mid",
+      "distance": 6.0
+    },
+    {
+      "from": "Kor0Mid",
+      "to": "ElevatorCore0",
+      "distance": 0.5
+    },
+    {
+      "from": "Kor0Mid",
+      "to": "RestZone0",
+      "distance": 9.0
+    },
+    {
+      "from": "Kor0W",
+      "to": "StairsW0",
+      "distance": 10.0
+    },
+    {
+      "from": "Kor0W",
+      "to": "WC0",
+      "distance": 9.0
+    },
+    {
+      "from": "Kor0W",
+      "to": "Klase011",
+      "distance": 8.3
+    },
+    {
+      "from": "Kor0W",
+      "to": "BridgeToLib",
+      "distance": 13.0
+    },
+    {
+      "from": "Kor0E",
+      "to": "StairsE0",
+      "distance": 8.0
+    },
+    {
+      "from": "Kor0E",
+      "to": "Klase012",
+      "distance": 11.3
+    },
+    {
+      "from": "Kor0E",
+      "to": "BridgeToDomus",
+      "distance": 12.0
+    },
+    {
+      "from": "DomusFoyer0",
+      "to": "DomusLielaAula",
+      "distance": 16.2
+    },
+    {
+      "from": "DomusFoyer0",
+      "to": "DomusStairs0",
+      "distance": 6.0
+    },
+    {
+      "from": "StairsW0",
+      "to": "StairsW1",
+      "distance": 5.5
+    },
+    {
+      "from": "StairsE0",
+      "to": "StairsE1",
+      "distance": 5.5
+    },
+    {
+      "from": "ElevatorCore0",
+      "to": "ElevatorCore1",
+      "distance": 4.0
+    },
+    {
+      "from": "ElevatorCore0",
+      "to": "ElevatorCore2",
+      "distance": 8.0
+    },
+    {
+      "from": "ElevatorCore0",
+      "to": "ElevatorCore3",
+      "distance": 12.0
+    },
+    {
+      "from": "DomusStairs0",
+      "to": "DomusStairs1",
+      "distance": 5.5
+    },
+    {
+      "from": "Kor1Mid",
+      "to": "ElevatorCore1",
+      "distance": 0.5
+    },
+    {
+      "from": "Kor1Mid",
+      "to": "RestZone1",
+      "distance": 9.0
+    },
+    {
+      "from": "Kor1Mid",
+      "to": "Klase102",
+      "distance": 12.6
+    },
+    {
+      "from": "Kor1Mid",
+      "to": "Lab106",
+      "distance": 10.6
+    },
+    {
+      "from": "Kor1W",
+      "to": "StairsW1",
+      "distance": 10.0
+    },
+    {
+      "from": "Kor1W",
+      "to": "Klase101",
+      "distance": 5.0
+    },
+    {
+      "from": "Kor1W",
+      "to": "Lab105",
+      "distance": 8.5
+    },
+    {
+      "from": "Kor1W",
+      "to": "WC1",
+      "distance": 9.0
+    },
+    {
+      "from": "Kor1E",
+      "to": "StairsE1",
+      "distance": 8.0
+    },
+    {
+      "from": "Kor1E",
+      "to": "Klase103",
+      "distance": 15.5
+    },
+    {
+      "from": "Kor1E",
+      "to": "Klase104",
+      "distance": 4.0
+    },
+    {
+      "from": "DomusStairs1",
+      "to": "DomusFoaje1",
+      "distance": 5.4
+    },
+    {
+      "from": "DomusFoaje1",
+      "to": "DomusGarderobe1",
+      "distance": 5.0
+    },
+    {
+      "from": "DomusFoaje1",
+      "to": "DomusMaza1",
+      "distance": 8.6
+    },
+    {
+      "from": "DomusFoaje1",
+      "to": "DomusMaza2",
+      "distance": 18.0
+    },
+    {
+      "from": "DomusFoaje1",
+      "to": "DomusMaza3",
+      "distance": 28.0
+    },
+    {
+      "from": "StairsW1",
+      "to": "StairsW2",
+      "distance": 5.5
+    },
+    {
+      "from": "StairsE1",
+      "to": "StairsE2",
+      "distance": 5.5
+    },
+    {
+      "from": "ElevatorCore1",
+      "to": "ElevatorCore2",
+      "distance": 4.0
+    },
+    {
+      "from": "Kor2Mid",
+      "to": "ElevatorCore2",
+      "distance": 0.5
+    },
+    {
+      "from": "Kor2Mid",
+      "to": "Dekanats",
+      "distance": 8.2
+    },
+    {
+      "from": "Kor2Mid",
+      "to": "FakAdmin",
+      "distance": 11.3
+    },
+    {
+      "from": "Kor2W",
+      "to": "StairsW2",
+      "distance": 10.0
+    },
+    {
+      "from": "Kor2W",
+      "to": "IACS",
+      "distance": 8.5
+    },
+    {
+      "from": "Kor2W",
+      "to": "Klase201",
+      "distance": 8.1
+    },
+    {
+      "from": "Kor2W",
+      "to": "WC2",
+      "distance": 9.0
+    },
+    {
+      "from": "Kor2E",
+      "to": "StairsE2",
+      "distance": 8.0
+    },
+    {
+      "from": "Kor2E",
+      "to": "Klase202",
+      "distance": 15.5
+    },
+    {
+      "from": "Kor2E",
+      "to": "MeetingR2",
+      "distance": 8.0
+    },
+    {
+      "from": "StairsW2",
+      "to": "StairsW3",
+      "distance": 5.5
+    },
+    {
+      "from": "StairsE2",
+      "to": "StairsE3",
+      "distance": 5.5
+    },
+    {
+      "from": "ElevatorCore2",
+      "to": "ElevatorCore3",
+      "distance": 4.0
+    },
+    {
+      "from": "Kor3Mid",
+      "to": "ElevatorCore3",
+      "distance": 0.5
+    },
+    {
+      "from": "Kor3Mid",
+      "to": "PetnieciibasCentrs",
+      "distance": 11.3
+    },
+    {
+      "from": "Kor3W",
+      "to": "StairsW3",
+      "distance": 10.0
+    },
+    {
+      "from": "Kor3W",
+      "to": "VDI",
+      "distance": 8.5
+    },
+    {
+      "from": "Kor3W",
+      "to": "Klase301",
+      "distance": 8.1
+    },
+    {
+      "from": "Kor3W",
+      "to": "WC3",
+      "distance": 9.0
+    },
+    {
+      "from": "Kor3E",
+      "to": "StairsE3",
+      "distance": 8.0
+    },
+    {
+      "from": "Kor3E",
+      "to": "HPCLab",
+      "distance": 8.0
+    },
+    {
+      "from": "Kor0Mid",
+      "to": "Kor0Mid_Kor0W_mid1",
+      "distance": 12.0
+    },
+    {
+      "from": "Kor0Mid_Kor0W_mid1",
+      "to": "Kor0W",
+      "distance": 12.0
+    },
+    {
+      "from": "Kor0Mid",
+      "to": "Kor0Mid_Kor0E_mid1",
+      "distance": 9.3
+    },
+    {
+      "from": "Kor0Mid_Kor0E_mid1",
+      "to": "Kor0Mid_Kor0E_mid2",
+      "distance": 9.3
+    },
+    {
+      "from": "Kor0Mid_Kor0E_mid2",
+      "to": "Kor0E",
+      "distance": 9.3
+    },
+    {
+      "from": "BridgeToDomus",
+      "to": "BridgeToDomus_DomusFoyer0_mid1",
+      "distance": 10.1
+    },
+    {
+      "from": "BridgeToDomus_DomusFoyer0_mid1",
+      "to": "DomusFoyer0",
+      "distance": 10.1
+    },
+    {
+      "from": "Kor1Mid",
+      "to": "Kor1Mid_Kor1W_mid1",
+      "distance": 12.0
+    },
+    {
+      "from": "Kor1Mid_Kor1W_mid1",
+      "to": "Kor1W",
+      "distance": 12.0
+    },
+    {
+      "from": "Kor1Mid",
+      "to": "Kor1Mid_Kor1E_mid1",
+      "distance": 9.3
+    },
+    {
+      "from": "Kor1Mid_Kor1E_mid1",
+      "to": "Kor1Mid_Kor1E_mid2",
+      "distance": 9.3
+    },
+    {
+      "from": "Kor1Mid_Kor1E_mid2",
+      "to": "Kor1E",
+      "distance": 9.3
+    },
+    {
+      "from": "Kor2Mid",
+      "to": "Kor2Mid_Kor2W_mid1",
+      "distance": 12.0
+    },
+    {
+      "from": "Kor2Mid_Kor2W_mid1",
+      "to": "Kor2W",
+      "distance": 12.0
+    },
+    {
+      "from": "Kor2Mid",
+      "to": "Kor2Mid_Kor2E_mid1",
+      "distance": 9.3
+    },
+    {
+      "from": "Kor2Mid_Kor2E_mid1",
+      "to": "Kor2Mid_Kor2E_mid2",
+      "distance": 9.3
+    },
+    {
+      "from": "Kor2Mid_Kor2E_mid2",
+      "to": "Kor2E",
+      "distance": 9.3
+    },
+    {
+      "from": "Kor3Mid",
+      "to": "Kor3Mid_Kor3W_mid1",
+      "distance": 12.0
+    },
+    {
+      "from": "Kor3Mid_Kor3W_mid1",
+      "to": "Kor3W",
+      "distance": 12.0
+    },
+    {
+      "from": "Kor3Mid",
+      "to": "Kor3Mid_Kor3E_mid1",
+      "distance": 9.3
+    },
+    {
+      "from": "Kor3Mid_Kor3E_mid1",
+      "to": "Kor3Mid_Kor3E_mid2",
+      "distance": 9.3
+    },
+    {
+      "from": "Kor3Mid_Kor3E_mid2",
+      "to": "Kor3E",
+      "distance": 9.3
+    }
+  ]
+}

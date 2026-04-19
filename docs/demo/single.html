@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Single state</title>
+<style>
+  html, body { margin:0; padding:0; background:#000; }
+  .scene {
+    position: relative;
+    width: 412px;
+    height: 892px;
+    overflow: hidden;
+  }
+  .bg { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  canvas { position:absolute; top:0; left:0; z-index:1; pointer-events:none; }
+</style>
+</head>
+<body>
+<div class="scene" id="scene"></div>
+<script src="./mockup_render.js"></script>
+<script>
+  const p = new URLSearchParams(location.search);
+  const state = p.get('state') || 'on_track';
+  const bg = p.get('bg') || '01';
+  const scene = document.getElementById('scene');
+  const img = document.createElement('img');
+  img.className = 'bg';
+  img.src = `bg_${bg}.jpg`;
+  img.onload = () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 412; canvas.height = 892;
+    scene.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    if (window.SCENES && window.SCENES[state]) window.SCENES[state](ctx, 412, 892);
+  };
+  img.onerror = () => {
+    const fb = document.createElement('div');
+    fb.className = 'bg';
+    fb.style.cssText = 'background:linear-gradient(160deg,#2a2540,#4a4055 60%,#2a2540);width:100%;height:100%';
+    scene.appendChild(fb);
+    const canvas = document.createElement('canvas');
+    canvas.width = 412; canvas.height = 892;
+    scene.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    if (window.SCENES && window.SCENES[state]) window.SCENES[state](ctx, 412, 892);
+  };
+  scene.appendChild(img);
+</script>
+</body>
+</html>

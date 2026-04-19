@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Walkthrough</title>
+<style>
+  html, body { margin:0; padding:0; background:#000; }
+  .scene {
+    position: relative;
+    width: 412px;
+    height: 892px;
+    overflow: hidden;
+  }
+  .bg { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  canvas { position:absolute; top:0; left:0; z-index:1; pointer-events:none; }
+</style>
+</head>
+<body>
+<div class="scene" id="scene"></div>
+<script src="./mockup_render.js"></script>
+<script>
+/*
+ * Scripted walkthrough: renders a single frame of a simulated navigation
+ * run based on query parameters ?f=<frame>&of=<total>.
+ *
+ * The sequence:
+ *   Frames  0 - 9  : CALIBRATION  (bg_01 lobby)
+ *   Frames 10 - 34 : ON_TRACK — walking down hall (bg_02) path approaching
+ *   Frames 35 - 44 : DRIFTING — user starts rotating right
+ *   Frames 45 - 54 : OFF_AXIS — further rotation, big arrow appears
+ *   Frames 55 - 64 : WRONG_WAY — U-turn overlay
+ *   Frames 65 - 84 : ON_TRACK (resumed) — back on path
+ *   Frames 85 - 99 : ARRIVAL — you have arrived screen
+ */
+const p = new URLSearchParams(location.search);
+const f = parseInt(p.get('f') || '0', 10);
+const total = parseInt(p.get('of') || '100', 10);
+
+const scene = document.getElementById('scene');
+const canvas = document.createElement('canvas');
+canvas.width = 412; canvas.height = 892;
+
+function setBg(which) {
+  [...scene.querySelectorAll('.bg')].forEach(n => n.remove());
+  const img = document.createElement('img');
+  img.className = 'bg';
+  img.src = `bg_${which}.jpg`;
+  scene.prepend(img);
+  return img;
+}
+
+function render() {
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 412, 892);
+  const W = 412, H = 892;
+
+  // Determine state and render
+  if (f < 10) {
+    setBg('01');
+    window.SCENES.calibration(ctx, W, H);
+  } else if (f < 35) {
+    setBg('02');
+    // Walking ON_TRACK — path shortens as user gets closer
+    const prog = (f - 10) / 25;
+    const dist = 18 - prog * 10; // 18m -> 8m
+    const wps = [
+      {x: 0, z: 0.9},
+      {x: 0, z: dist*0.18},
+      {x: 0, z: dist*0.38},
+      {x: 0, z: dist*0.60},
+      {x: 0, z: dist*0.85},
+      {x: 0, z: dist},
+    ];
+    const pts = window.SCENES.renderPath(ctx, W, H, wps, 1);
+    window.SCENES.renderHud(ctx, W, H, {
+      icon: '⬆', label: 'Go straight', dist: dist.toFixed(1)+'m', total: '38m',
+      destName: 'HPC Laboratory', accent: '#4CAF50',
+      bottomLabel: 'Go straight — Floor 3 Corridor — East',
+      bottomDist: dist.toFixed(1) + ' m', eta: Math.round(dist/1.4)+'s', floor: '3',
+      wp: '3 / 9', badge: 'A*', minimapFloor: 'F3', minimapYaw: 0
+    });
+  } else if (f < 45) {
+    setBg('02');
+    // Drifting — rotate to the right
+    const rot = (f - 35) * 6; // 0..54 deg
+    const dist = 8;
+    const wps = [
+      {x: 0, z: 0.9},
+      {x: dist*0.2*Math.sin(rad(rot)), z: dist*0.2*Math.cos(rad(rot))},
+      {x: dist*0.5*Math.sin(rad(rot)), z: dist*0.5*Math.cos(rad(rot))},
+      {x: dist*Math.sin(rad(rot)),     z: dist*Math.cos(rad(rot))},
+    ];
+    const pts = window.SCENES.renderPath(ctx, W, H, wps, 0.4);
+    window.SCENES.drawEdgeChevron(ctx, W, H, rot);
+    window.SCENES.renderHud(ctx, W, H, {
+      icon: '→', label: 'Bear right', dist: dist.toFixed(1)+'m', total: '38m',
+      destName: 'HPC Laboratory', accent: '#FFB74D',
+      bottomLabel: 'Bear right — Floor 3 Corridor — East',
+      bottomDist: dist.toFixed(1) + ' m', eta: '6s', floor: '3',
+      wp: '3 / 9', badge: 'A*', minimapFloor: 'F3', minimapYaw: -rot
+    });
+  } else if (f < 55) {
+    setBg('02');
+    // Off-axis — big turn arrow
+    const rot = 54 + (f - 45) * 4; // 54..94 deg
+    window.SCENES.drawTurnArrow(ctx, W, H, rot);
+    window.SCENES.renderHud(ctx, W, H, {
+      icon: '↱', label: 'Turn right', dist: '8.0m', total: '38m',
+      destName: 'HPC Laboratory', accent: '#FF1493',
+      bottomLabel: 'Turn right — Floor 3 Corridor — East',
+      bottomDist: '8.0 m', eta: '—', floor: '3',
+      wp: '3 / 9', badge: 'A*', minimapFloor: 'F3', minimapYaw: -rot
+    });
+  } else if (f < 65) {
+    setBg('02');
+    // Wrong way
+    window.SCENES.drawTurnAroundOverlay(ctx, W, H);
+    window.SCENES.drawMinimap(ctx, W, H, 'F3', 170);
+    window.SCENES.drawTopHud(ctx, W, H);
+    window.SCENES.drawBottomHud(ctx, W, H, {
+      instruction: 'Turn around — HPC Laboratory',
+      distance: '8.0 m', eta: '—', floor: '3', wp: '3 / 9'
+    });
+  } else if (f < 85) {
+    setBg('02');
+    // Recovered — walking forward
+    const prog = (f - 65) / 20;
+    const dist = 8 - prog * 7;
+    const wps = [
+      {x: 0, z: 0.9},
+      {x: 0, z: dist*0.3},
+      {x: 0, z: dist*0.6},
+      {x: 0, z: dist},
+    ];
+    const pts = window.SCENES.renderPath(ctx, W, H, wps, 1);
+    window.SCENES.renderHud(ctx, W, H, {
+      icon: '⬆', label: 'Go straight', dist: dist.toFixed(1)+'m', total: (dist+3).toFixed(0)+'m',
+      destName: 'HPC Laboratory', accent: '#4CAF50',
+      bottomLabel: 'Go straight — Floor 3 Corridor — East',
+      bottomDist: dist.toFixed(1) + ' m', eta: Math.round(dist/1.4)+'s', floor: '3',
+      wp: '8 / 9', badge: 'A*', minimapFloor: 'F3', minimapYaw: 0
+    });
+  } else {
+    setBg('04');
+    window.SCENES.arrival(ctx, 412, 892);
+  }
+
+  if (!scene.contains(canvas)) scene.appendChild(canvas);
+}
+
+function rad(d){return d*Math.PI/180;}
+
+// Wait a tick for background to load then render
+setTimeout(render, 200);
+</script>
+</body>
+</html>

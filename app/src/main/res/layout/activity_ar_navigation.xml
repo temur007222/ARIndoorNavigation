@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- ARCore camera background (OpenGL) -->
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glSurfaceViewAR"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Transparent canvas overlay for waypoint arrows -->
+    <com.temurx.arindoornavigation.ui.ar.WaypointOverlayView
+        android:id="@+id/arOverlayView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent" />
+
+    <!-- TOP HUD BAR -->
+    <LinearLayout
+        android:id="@+id/topHud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp"
+        android:background="@color/ar_hud_background"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Back button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnARBack"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="Back"
+            android:textColor="@color/ar_text_primary"
+            android:textSize="13sp"
+            app:icon="@android:drawable/ic_menu_close_clear_cancel"
+            app:iconTint="@color/ar_text_primary"
+            app:iconSize="16dp"
+            app:iconPadding="4dp"
+            style="@style/Widget.Material3.Button.TextButton" />
+
+        <!-- Status text -->
+        <TextView
+            android:id="@+id/tvARStatus"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ar_text_secondary"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:text="AR Navigation" />
+
+        <!-- Algorithm badge -->
+        <TextView
+            android:id="@+id/tvARAlgorithmBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@color/ar_badge_bg"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/ar_text_primary"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:text="A*" />
+
+        <!-- Stats button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnARStats"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="Stats"
+            android:textColor="@color/ar_accent_light"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:layout_marginStart="8dp"
+            app:icon="@android:drawable/ic_menu_info_details"
+            app:iconTint="@color/ar_accent_light"
+            app:iconSize="16dp"
+            app:iconPadding="4dp"
+            style="@style/Widget.Material3.Button.TextButton" />
+    </LinearLayout>
+
+    <!-- TRACKING STATUS CARD (center, only when tracking issues) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cvTrackingStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="@color/ar_hud_background"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topHud"
+        android:layout_marginTop="16dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="12dp">
+
+            <ProgressBar
+                android:id="@+id/pbTracking"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:indeterminate="true"
+                android:indeterminateTintMode="src_atop"
+                android:indeterminateTint="@color/ar_warning"
+                android:layout_marginEnd="12dp" />
+
+            <TextView
+                android:id="@+id/tvARTrackingWarning"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ar_warning"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:text="Scanning environment..." />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- LIVE STATS PANEL (toggled by Stats button, overlays center of screen) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cvLiveStats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="0dp"
+        app:cardElevation="12dp"
+        app:cardBackgroundColor="#F21B1B1F"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/topHud"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Algorithm Comparison"
+                android:textColor="@color/ar_accent_light"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Header row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="6dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="2" android:text="Metric"
+                    android:textColor="#99FFFFFF" android:textSize="11sp" android:textStyle="bold"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="A*"
+                    android:textColor="@color/ar_accent_light" android:textSize="11sp"
+                    android:textStyle="bold" android:gravity="center"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Dijkstra"
+                    android:textColor="#FFB74D" android:textSize="11sp"
+                    android:textStyle="bold" android:gravity="center"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#33FFFFFF" android:layout_marginBottom="6dp"/>
+
+            <!-- Time row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="6dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="2" android:text="Time (ms)"
+                    android:textColor="@color/ar_text_secondary" android:textSize="12sp"/>
+                <TextView android:id="@+id/tvLiveAStarTime"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="--"
+                    android:textColor="@color/ar_text_primary" android:textSize="12sp"
+                    android:textStyle="bold" android:gravity="center"/>
+                <TextView android:id="@+id/tvLiveDijkstraTime"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="--"
+                    android:textColor="@color/ar_text_primary" android:textSize="12sp"
+                    android:textStyle="bold" android:gravity="center"/>
+            </LinearLayout>
+
+            <!-- Nodes row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="6dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="2" android:text="Nodes explored"
+                    android:textColor="@color/ar_text_secondary" android:textSize="12sp"/>
+                <TextView android:id="@+id/tvLiveAStarNodes"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="--"
+                    android:textColor="@color/ar_text_primary" android:textSize="12sp"
+                    android:textStyle="bold" android:gravity="center"/>
+                <TextView android:id="@+id/tvLiveDijkstraNodes"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="--"
+                    android:textColor="@color/ar_text_primary" android:textSize="12sp"
+                    android:textStyle="bold" android:gravity="center"/>
+            </LinearLayout>
+
+            <!-- Distance row -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="2" android:text="Path distance (m)"
+                    android:textColor="@color/ar_text_secondary" android:textSize="12sp"/>
+                <TextView android:id="@+id/tvLiveAStarDist"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="--"
+                    android:textColor="@color/ar_text_primary" android:textSize="12sp"
+                    android:textStyle="bold" android:gravity="center"/>
+                <TextView android:id="@+id/tvLiveDijkstraDist"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="--"
+                    android:textColor="@color/ar_text_primary" android:textSize="12sp"
+                    android:textStyle="bold" android:gravity="center"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#33FFFFFF" android:layout_marginBottom="10dp"/>
+
+            <!-- Summary -->
+            <TextView
+                android:id="@+id/tvLiveStatsSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ar_accent_light"
+                android:textSize="12sp"
+                android:gravity="center"
+                android:layout_marginBottom="12dp"
+                android:text="--" />
+
+            <!-- Download CSV button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLiveExportCSV"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:text="Download Results (CSV)"
+                android:textSize="13sp"
+                app:icon="@android:drawable/ic_menu_save"
+                app:cornerRadius="10dp"
+                style="@style/Widget.Material3.Button.OutlinedButton" />
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- WAYPOINT PROGRESS INDICATOR (just above bottom panel) -->
+    <LinearLayout
+        android:id="@+id/waypointProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@color/ar_hud_background_light"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="8dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomPanel"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:id="@+id/tvWaypointCounter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ar_text_secondary"
+            android:textSize="13sp"
+            android:text="Waypoint 1 / 5" />
+    </LinearLayout>
+
+    <!-- BOTTOM INSTRUCTION PANEL -->
+    <LinearLayout
+        android:id="@+id/bottomPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp"
+        android:background="@color/ar_hud_background"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- Route info row -->
+        <LinearLayout
+            android:id="@+id/routeInfoRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <!-- Distance remaining -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ar_text_secondary"
+                    android:textSize="11sp"
+                    android:text="Distance" />
+
+                <TextView
+                    android:id="@+id/tvARDistance"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ar_text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:text="--" />
+            </LinearLayout>
+
+            <!-- Divider -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="@color/ar_text_secondary"
+                android:alpha="0.3"
+                android:layout_marginVertical="4dp" />
+
+            <!-- ETA -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ar_text_secondary"
+                    android:textSize="11sp"
+                    android:text="Est. Time" />
+
+                <TextView
+                    android:id="@+id/tvARETA"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ar_text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:text="--" />
+            </LinearLayout>
+
+            <!-- Divider -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="match_parent"
+                android:background="@color/ar_text_secondary"
+                android:alpha="0.3"
+                android:layout_marginVertical="4dp" />
+
+            <!-- Floor -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ar_text_secondary"
+                    android:textSize="11sp"
+                    android:text="Floor" />
+
+                <TextView
+                    android:id="@+id/tvARFloor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ar_text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:text="--" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Instruction text -->
+        <TextView
+            android:id="@+id/tvARInstruction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ar_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:text="Point camera at the floor to begin..." />
+    </LinearLayout>
+
+    <!-- CALIBRATION OVERLAY (shown first time AR starts; required before navigation) -->
+    <LinearLayout
+        android:id="@+id/calibrationOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp"
+        android:background="#E61B1B1F"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- Icon: large rotating-phone glyph (emoji fallback) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📱"
+            android:textSize="72sp"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:id="@+id/tvCalibrationTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Calibrate AR"
+            android:textColor="@color/ar_accent_light"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:id="@+id/tvCalibrationInstruction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Stand at the start location.\nFace the direction you would normally walk toward the destination.\nTap Start when ready."
+            android:textColor="@color/ar_text_primary"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:layout_marginBottom="32dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCalibrationStart"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Start Navigation"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/ar_accent"
+            app:cornerRadius="14dp"
+            style="@style/Widget.Material3.Button" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tip: move the phone slowly around the floor for a few seconds first to give ARCore tracking time to stabilize."
+            android:textColor="@color/ar_text_secondary"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:layout_marginTop="20dp"
+            android:paddingHorizontal="16dp" />
+
+        <!-- Hidden re-center button lives here too (only visible after first calibration) -->
+        <View
+            android:id="@+id/btnCalibrationRecenter"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- ARRIVAL OVERLAY (hidden by default, shown when destination reached) -->
+    <ScrollView
+        android:id="@+id/arrivalOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#EE1B1B1F"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="48dp"
+            android:paddingBottom="32dp">
+
+            <!-- Arrived header -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="You have arrived!"
+                android:textColor="@color/ar_accent_light"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/tvArrivalDestination"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ar_text_secondary"
+                android:textSize="16sp"
+                android:layout_marginBottom="24dp" />
+
+            <!-- Algorithm Comparison Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cvArrivalComparison"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="6dp"
+                app:cardBackgroundColor="#FF2A2A30"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Algorithm Comparison"
+                        android:textColor="@color/ar_accent_light"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="16dp" />
+
+                    <!-- Header row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="2" android:text="Metric"
+                            android:textColor="#99FFFFFF" android:textSize="12sp" android:textStyle="bold"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="A*"
+                            android:textColor="@color/ar_accent_light" android:textSize="12sp"
+                            android:textStyle="bold" android:gravity="center"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Dijkstra"
+                            android:textColor="#FFB74D" android:textSize="12sp"
+                            android:textStyle="bold" android:gravity="center"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="#33FFFFFF" android:layout_marginBottom="8dp"/>
+
+                    <!-- Time row -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="2" android:text="Time (ms)"
+                            android:textColor="@color/ar_text_secondary" android:textSize="13sp"/>
+                        <TextView android:id="@+id/tvArrivalAStarTime"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="--"
+                            android:textColor="@color/ar_text_primary" android:textSize="13sp"
+                            android:textStyle="bold" android:gravity="center"/>
+                        <TextView android:id="@+id/tvArrivalDijkstraTime"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="--"
+                            android:textColor="@color/ar_text_primary" android:textSize="13sp"
+                            android:textStyle="bold" android:gravity="center"/>
+                    </LinearLayout>
+
+                    <!-- Nodes row -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="2" android:text="Nodes explored"
+                            android:textColor="@color/ar_text_secondary" android:textSize="13sp"/>
+                        <TextView android:id="@+id/tvArrivalAStarNodes"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="--"
+                            android:textColor="@color/ar_text_primary" android:textSize="13sp"
+                            android:textStyle="bold" android:gravity="center"/>
+                        <TextView android:id="@+id/tvArrivalDijkstraNodes"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="--"
+                            android:textColor="@color/ar_text_primary" android:textSize="13sp"
+                            android:textStyle="bold" android:gravity="center"/>
+                    </LinearLayout>
+
+                    <!-- Distance row -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="16dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="2" android:text="Path distance (m)"
+                            android:textColor="@color/ar_text_secondary" android:textSize="13sp"/>
+                        <TextView android:id="@+id/tvArrivalAStarDist"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="--"
+                            android:textColor="@color/ar_text_primary" android:textSize="13sp"
+                            android:textStyle="bold" android:gravity="center"/>
+                        <TextView android:id="@+id/tvArrivalDijkstraDist"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="--"
+                            android:textColor="@color/ar_text_primary" android:textSize="13sp"
+                            android:textStyle="bold" android:gravity="center"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="#33FFFFFF" android:layout_marginBottom="12dp"/>
+
+                    <!-- Summary line -->
+                    <TextView
+                        android:id="@+id/tvArrivalComparisonSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/ar_accent_light"
+                        android:textSize="13sp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Computing..." />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Export CSV button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnArrivalExportCSV"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Export Results to CSV"
+                android:textSize="15sp"
+                app:icon="@android:drawable/ic_menu_save"
+                app:cornerRadius="12dp"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Done button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnFinish"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="Done"
+                android:textSize="16sp"
+                app:cornerRadius="12dp"
+                style="@style/Widget.Material3.Button.TonalButton" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
